@@ -7,25 +7,25 @@ from telegram.ext import ApplicationBuilder, CommandHandler, ContextTypes
 BOT_TOKEN   = os.environ["BOT_TOKEN"]     # from @BotFather
 COMMAND     = "panda"                     # trigger as /summon (no slash here)
 TAG_USER    = "@PANDA21821"                  # user to tag in the reply
-GIF_PATH    = "exorcist.gif"              # local file path, OR use GIF_URL below
-# GIF_URL   = "https://example.com/your.gif"  # uncomment to use URL instead of file
+#GIF_PATH    = "exorcist.gif"              # local file path, OR use GIF_URL below
+GIF_URL   = "https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExYmJ5YjE5eXZjaDNrZm42b21qOGs3b2F2YjF6NnJyc2Fybzk0eTlxdiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/IVhxxjsGQSfnZQWa3S/giphy.gif"  # uncomment to use URL instead of file
 # ──────────────────────────────────────────────────────────────────────────────
 
 logging.basicConfig(level=logging.INFO)
 
-async def panda(update: Update, context: ContextTypes.DEFAULT_TYPE):
+async def summon(update: Update, context: ContextTypes.DEFAULT_TYPE):
     caption = f"👁️ {TAG_USER}"
 
     # Send from local file:
-    with open(GIF_PATH, "rb") as gif:
-        await update.message.reply_animation(animation=gif, caption=caption)
+    #with open(GIF_PATH, "rb") as gif:
+    #    await update.message.reply_animation(animation=gif, caption=caption)
 
     # --- OR send from URL (comment out the block above and uncomment this):
-    # await update.message.reply_animation(animation=GIF_URL, caption=caption)
+    await update.message.reply_animation(animation=GIF_URL, caption=caption)
 
 
 if __name__ == "__main__":
     app = ApplicationBuilder().token(BOT_TOKEN).build()
-    app.add_handler(CommandHandler(COMMAND, panda))
+    app.add_handler(CommandHandler(COMMAND, summon))
     print(f"Bot is running... trigger with /{COMMAND}")
     app.run_polling()
