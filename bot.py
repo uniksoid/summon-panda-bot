@@ -13,7 +13,7 @@ GIF_PATH    = "exorcist.gif"              # local file path, OR use GIF_URL belo
 
 logging.basicConfig(level=logging.INFO)
 
-async def summon(update: Update, context: ContextTypes.DEFAULT_TYPE):
+async def panda(update: Update, context: ContextTypes.DEFAULT_TYPE):
     caption = f"👁️ {TAG_USER}"
 
     # Send from local file:
@@ -26,6 +26,6 @@ async def summon(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 if __name__ == "__main__":
     app = ApplicationBuilder().token(BOT_TOKEN).build()
-    app.add_handler(CommandHandler(COMMAND, summon))
+    app.add_handler(CommandHandler(COMMAND, panda))
     print(f"Bot is running... trigger with /{COMMAND}")
     app.run_polling()
