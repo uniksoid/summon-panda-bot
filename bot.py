@@ -3,7 +3,7 @@ from telegram import Update
 from telegram.ext import ApplicationBuilder, CommandHandler, ContextTypes
 
 # ─── CONFIG ───────────────────────────────────────────────────────────────────
-BOT_TOKEN   = "YOUR_BOT_TOKEN_HERE"       # from @BotFather
+BOT_TOKEN   = os.environ["BOT_TOKEN"]     # from @BotFather
 COMMAND     = "panda"                     # trigger as /summon (no slash here)
 TAG_USER    = "@PANDA21821"                  # user to tag in the reply
 GIF_PATH    = "exorcist.gif"              # local file path, OR use GIF_URL below
