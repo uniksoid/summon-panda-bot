@@ -22,6 +22,10 @@ async def summon(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
     # --- OR send from URL (comment out the block above and uncomment this):
     await update.message.reply_animation(animation=GIF_URL, caption=caption)
+    await update.message.reply_text("Паш. Паша. Паш. Паш. Ну Пашаааа...!")
+    await update.message.reply_text("Паша, Паш, Паша, ну пошли уже! ")
+    await update.message.reply_text("Паша,АУУУУУУУУ!!")
+    await update.message.reply_text("Ну ПАААА-ШАААА")
 
 
 if __name__ == "__main__":
